@@ -1,0 +1,5 @@
+1. Extract the entire zip folder first (right-click -> Extract All) before opening anything.
+2. Double-click START.bat (if Windows shows "Windows protected your PC", click More info -> Run anyway).
+3. Your browser opens automatically to Grade Book once the portable server is ready.
+4. Demo logins: Registrar registrar@demo.edu / Admin@12345 | Faculty prof.cruz@demo.edu / Faculty@12345 | Student 2026-00001 / Student@12345
+5. When done, double-click STOP.bat to cleanly shut down the portable servers.
