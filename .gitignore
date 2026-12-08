@@ -1,0 +1,15 @@
+app/sso.local.php
+*.local.php
+.env
+app/sis_runtime.json
+app/logs/
+logs/
+sso_tokens.sqlite
+*.sqlite
+*.sqlite3
+tools/PUBLIC-URL.txt
+runtime/data/*.pid
+runtime/data/ibtmp1
+runtime/data/mariadb.err
+runtime/data/mariadb.out
+*.log

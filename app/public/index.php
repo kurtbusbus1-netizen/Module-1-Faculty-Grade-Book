@@ -12,6 +12,7 @@ require_once $root . '/src/Csrf.php';
 require_once $root . '/src/Grades.php';
 require_once $root . '/src/Audit.php';
 require_once $root . '/src/Auth.php';
+require_once $root . '/src/Sso.php';
 require_once $root . '/src/GradebookRepo.php';
 require_once $root . '/src/Layout.php';
 require_once $root . '/src/Controllers/AuthController.php';
@@ -36,6 +37,28 @@ try {
                 Helpers::redirect('/change-password');
             }
             Helpers::redirect(Auth::homePath($user['role']));
+
+        case '/api/health':
+        case '/api/health.php':
+            $pdo->query('SELECT 1');
+            Helpers::jsonResponse(['ok' => true, 'module' => 'gradebook']);
+            break;
+        case '/sso':
+        case '/sso.php':
+            $token = trim((string)($_GET['token'] ?? ''));
+            $verified = $token !== '' ? Sso::verifyWithSis($token) : null;
+            if ($verified === null) {
+                Helpers::flash('error', 'Single sign-on link is invalid or expired. Please sign in normally.');
+                Helpers::redirect('/login');
+            }
+            $ssoUser = Sso::loginFromVerified($pdo, $verified);
+            if ($ssoUser === null) {
+                Helpers::flash('error', 'Account is inactive or unavailable. Please sign in normally.');
+                Helpers::redirect('/login');
+            }
+            Helpers::flash('success', 'Signed in via SIS as ' . Auth::fullName($ssoUser) . '.');
+            Helpers::redirect(Auth::homePath($ssoUser['role']));
+            break;
 
         case '/login':
             AuthController::showLogin($pdo);

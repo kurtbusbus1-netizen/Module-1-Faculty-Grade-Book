@@ -33,7 +33,7 @@ final class AuthController
             }
         }
 
-        Layout::renderAuthHeader('Sign in');
+        Layout::renderAuthHeader('Sign in', null, false, true);
         $e = [Helpers::class, 'e'];
         ?>
         <section class="card login-card auth-glass-card" aria-labelledby="login-heading">

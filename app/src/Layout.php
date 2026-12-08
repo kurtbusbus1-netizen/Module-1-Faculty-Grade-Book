@@ -102,6 +102,13 @@ final class Layout
                 </span>
             </div>
 
+            <a href="<?= $e(Sso::backUrl()) ?>" class="rail-action-btn" aria-label="Back to SIS">
+                <span class="rail-ico" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                </span>
+                <span class="rail-label">Back to SIS</span>
+            </a>
+
             <button type="button"
                     id="theme-toggle"
                     class="rail-action-btn"
@@ -163,6 +170,7 @@ final class Layout
                             <?= $e($item['label']) ?>
                         </a>
                     <?php endforeach; ?>
+                    <a href="<?= $e(Sso::backUrl()) ?>" class="mobile-menu-link">Back to SIS</a>
                     <button type="button" class="mobile-menu-link" data-theme-toggle-proxy>Dark mode</button>
                     <form method="post" action="/logout">
                         <?= Csrf::input() ?>
@@ -206,7 +214,7 @@ final class Layout
         <?php
     }
 
-    public static function renderAuthHeader(string $title, ?string $purpose = null, bool $showSignOut = false): void
+    public static function renderAuthHeader(string $title, ?string $purpose = null, bool $showSignOut = false, bool $plainLogin = false): void
     {
         $e = [Helpers::class, 'e'];
         $flash = Helpers::consumeFlash();
@@ -233,9 +241,10 @@ final class Layout
     </script>
     <link rel="stylesheet" href="/assets/app.css">
 </head>
-<body class="auth-page no-rail<?= $showSignOut ? ' auth-has-signout' : '' ?>">
+<body class="auth-page no-rail<?= $showSignOut ? ' auth-has-signout' : '' ?><?= $plainLogin ? ' auth-login-plain' : '' ?>">
 <div class="auth-split">
     <div class="auth-stage-bar no-print">
+        <a href="<?= $e(Sso::backUrl()) ?>" class="auth-pill-btn">Back to SIS</a>
         <?php if ($showSignOut): ?>
             <form method="post" action="/logout" class="auth-signout-form">
                 <?= Csrf::input() ?>

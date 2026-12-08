@@ -222,5 +222,5 @@ Write-Host " Double-click STOP.bat when finished to shut down servers."
 Write-Host "============================================================"
 Write-Host ""
 
-Start-Process $url
+if (-not $env:GB_NO_BROWSER) { Start-Process $url }
 exit 0
